@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 import json, os, time
+from pathlib import Path
+
 
 def run_agents():
     print("[*] Runner Worker Agents engaged...")
-    config_path = "../config/pipeline_extension.json"
+    config_path = Path(__file__).resolve().parent.parent / "config" / "pipeline_extension.json"
     if not os.path.exists(config_path):
         print("[!] Pipeline extension config missing.")
         return
@@ -21,6 +23,7 @@ def run_agents():
         time.sleep(0.4)
 
     print("[✓] Runner Worker Agents cycle complete. Grid stabilized for Niburu & Planet-X.")
-    
+
+
 if __name__ == "__main__":
     run_agents()
